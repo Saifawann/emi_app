@@ -1,0 +1,44 @@
+<%= form_with(model: installment_plan) do |form| %>
+  <% if installment_plan.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(installment_plan.errors.count, "error") %> prohibited this installment_plan from being saved:</h2>
+
+      <ul>
+        <% installment_plan.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :data, style: "display: block" %>
+    <%= form.date_field :data %>
+  </div>
+
+  <div>
+    <%= form.label :duration, style: "display: block" %>
+    <%= form.number_field :duration %>
+  </div>
+
+  <div>
+    <%= form.label :monthly_installment, style: "display: block" %>
+    <%= form.text_field :monthly_installment %>
+  </div>
+
+  <div>
+    <%= form.label :customer_id, style: "display: block" %>
+    <%= form.text_field :customer_id %>
+  </div>
+
+  <div>
+    <%= select_tag "installment_plan[product_ids][]", 
+    options_for_select(@products.map { |p| ["#{p.product_code} (#{p.title})", p.id] }), 
+    { multiple: true, class:'form-select', data: { controller: "tom-select" } } %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+  
+<% end %>

@@ -1,0 +1,40 @@
+<div id="<%= dom_id installment_plan %>">
+
+  <div class="card">
+    <div class="card-header">
+      <h6 >Installment Plan Info</h6>
+    </div>
+
+    <div class="card-body">
+      <p class="d-flex flex-wrap mb-2">
+          <strong>Date:</strong>
+
+          <span><%= installment_plan.data %></span>
+      </p>
+
+      <p class="d-flex flex-wrap mb-2">
+          <strong>Monthly installment:</strong>
+
+          <span><%= installment_plan.monthly_installment %></span>
+      </p>
+
+      <p class="d-flex flex-wrap mb-2">
+          <strong>Duration:</strong>
+
+          <span><%= installment_plan.duration %></span>
+      </p>
+
+      <p class="d-flex flex-wrap">
+          <strong>Products:</strong>
+
+        <% installment_plan.products.each do |product| %>
+            <span><%= product.title %></span>
+        <% end %>
+      </p>
+
+    </div>
+
+  </div>
+
+
+</div>

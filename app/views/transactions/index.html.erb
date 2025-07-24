@@ -1,0 +1,58 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Transactions" %>
+
+<h1>Transactions</h1>
+
+
+
+<div id="transactions">
+  .<div class="card">
+    <div class="card-header">
+      <h2 class="h4 mb-0">Transactions</h2>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Installment Plan Id</th>
+            <th>Amount</th>
+            <th>Amount Remaining</th>
+            <td>Actions</td>
+          </tr>
+        </thead>
+        <tbody>
+          <% @transactions.each do |transaction| %>
+          <tr>
+            <td><%= transaction.date %></td>
+            <td><%= transaction.installment_plan.id %></td>
+            <td><%= transaction.amount %></td>
+            <td><%= transaction.remaining_amount %></td>
+            <td>
+              <div class="dropdown">
+                <button class="btn btn-sm btn-primary dropdown-toggle w-auto text-nowrap" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Actions
+                </button>
+                <ul class="dropdown-menu">
+                  <li>
+                    <%= link_to 'Show', transaction, class: 'dropdown-item' %>
+                  </li>
+                  <li>
+                    <%= link_to 'Edit', edit_transaction_path(transaction), class: 'dropdown-item' %>
+                  </li>
+                  <li>
+                    <%= link_to 'Destroy', transaction_path(transaction), method: :delete, data: { confirm: 'Are you sure?' }, class: 'dropdown-item text-danger' %>
+                  </li>
+                </ul>
+              </div>
+            </td>
+          </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%= link_to "New transaction", new_transaction_path %>

@@ -1,0 +1,52 @@
+<div id="<%= dom_id customer %>">
+
+  <div class="card" , style="height: 20rem">
+    <div class="card-header">
+      <div class="col-lg-12 col-12">
+          <h6>General</h6>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+
+        <div class="col-lg-3 col-12 mb-4 mb-lg-0">
+          <div class="position-relative">
+            <%= image_tag "profile.jpg", class: "img-fluid rounded shadow-sm w-100" %>
+
+            <%= link_to edit_customer_path(customer), class: 'btn btn-sm btn-light position-absolute top-0 end-0 m-2 shadow-sm', title: 'Edit' do %>
+              <i class="bi bi-pencil-square"></i>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="col-lg-9 col-12">
+            <p class="d-flex flex-wrap mb-2">
+                <strong>Name:</strong>
+
+                <span><%= customer.name %></span>
+            </p>
+
+            <p class="d-flex flex-wrap mb-2">
+                <strong>CNIC No:</strong>
+                
+                <span><%= customer.id_no %></span>
+            </p>
+
+            <p class="d-flex flex-wrap mb-2">
+                <strong>Phone:</strong>
+
+                <a href="#">
+                    <%= customer.phone %>
+                </a>
+            </p>
+
+            <p class="d-flex flex-wrap">
+                <strong>Address:</strong>
+
+                <span><%= customer.address %></span>
+            </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

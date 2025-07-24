@@ -1,0 +1,68 @@
+                <nav id="sidebarMenu" class="col-md-3 col-lg-3 d-md-block sidebar collapse">
+                    <div class="position-sticky py-4 px-3 sidebar-sticky">
+                        <ul class="nav flex-column h-100">
+							
+                            <li class="nav-item">
+								<% active_class = current_page?(root_path) ? 'active' : '' %>
+								<%= link_to root_path, class: "nav-link #{active_class}" do %>
+									<i class="bi-house-fill me-2"></i>
+									Overview
+								<% end %>
+                            </li>
+
+							<li class="nav-item">
+								<% active_class = current_page?(customers_path) ? 'active' : '' %>
+								<%= link_to customers_path, class: "nav-link #{active_class}" do %>
+									<i class="bi-house-fill me-2"></i>
+									Customers
+								<% end %>
+                            </li>
+
+							<li class="nav-item">
+								<% active_class = current_page?(products_path) ? 'active' : '' %>
+								<%= link_to products_path, class: "nav-link #{active_class}" do %>
+									<i class="bi-house-fill me-2"></i>
+									Products
+								<% end %>
+                            </li>
+
+							<li class="nav-item">
+								<% active_class = current_page?(installment_plans_path) ? 'active' : '' %>
+								<%= link_to installment_plans_path, class: "nav-link #{active_class}" do %>
+									<i class="bi-house-fill me-2"></i>
+									Installement Plans
+								<% end %>
+                            </li>
+
+							<li class="nav-item">
+								<% active_class = current_page?(transactions_path) ? 'active' : '' %>
+								<%= link_to transactions_path, class: "nav-link #{active_class}" do %>
+									<i class="bi-house-fill me-2"></i>
+									Transations
+								<% end %>
+                            </li>
+
+							<li class="nav-item">
+								<% active_class = current_page?(categories_path) ? 'active' : '' %>
+								<%= link_to categories_path, class: "nav-link #{active_class}" do %>
+									<i class="bi-house-fill me-2"></i>
+									Categories
+								<% end %>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="help-center.html">
+                                    <i class="bi-question-circle me-2"></i>
+                                    Help Center
+                                </a>
+                            </li>
+
+                            <li class="nav-item border-top mt-auto pt-2">
+                                <a class="nav-link" href="#">
+                                    <i class="bi-box-arrow-left me-2"></i>
+                                    Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
